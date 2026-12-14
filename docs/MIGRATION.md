@@ -284,3 +284,8 @@ Control16f5361仅回放Monitor启用300ms确认窗口：只对mode2、teach0且a
 Control3ba24f0增加command_position，在retime/start_path及回放初始last统一匹配原驱动夹爪0..0.08m命令范围，再计算同一时间轴；六关节值不变，原始position/load_trace/录制和文件保持，速度上限保持。126CPU通过；实际4543帧离线总时长221.88499→147.96229s，坏段74.064→0.14130s，逐帧六关节完全相等、原SHA5dbea210fa7fa0506316f3cdad92be1343e7d94e31da5fbd39dacaf8bad4151f不变。修复前未伪称限位故障。
 
 首次发现用户新录制f6e8b53活动，仅暂存；用户确认结束后，teleop.lock/实际无writer与motioninactive核对，两源码旧新SHA备份原子安装，下次回放生效；无Web/模型/硬件重启，无自动回放/归位/恢复或运动。真实运动验收仍由用户进行。证据cobot-web/outputs/replay-gripper-timing-20261116/{tests.log,actual-trace-check.json,staging.json,source-install.json}；现场cobot-web/runtime/verification/replay-gripper-timing-20261116保存staged/manifest与两个.before和安装回执。Guide只事实摘要，不提交push。
+
+
+## 2026-12-14 相机停止与重新启动
+
+现场三台 USB 相机接线恢复后，右相机旧 ROS 注册指向已拒绝连接的节点。旧启动脚本只看注册名，误拒绝再次启动。Control 2fb9967 对三个相机节点检查实际 XML-RPC 响应，仅容许明确拒绝连接的残留注册，并增设 cameras_down.sh 复用 control.py stop cameras。现场验证停止退出为 0、重新启动后左中右连续出帧，三路网页 MJPEG 均通过读取检查。未重启网页。
